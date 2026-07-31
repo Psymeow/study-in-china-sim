@@ -1,0 +1,399 @@
+{
+  "meta": {
+    "version": "2.0",
+    "semesters": 20,
+    "game_years": 10,
+    "description": "华桥国际留学中国 - 数值模拟引擎参数 v2.0"
+  },
+
+  "source_regions": {
+    "southeast_asia": {
+      "name": "东南亚",
+      "base_pool_per_sem": 1200,
+      "tuition_sensitivity": 0.8,
+      "visa_pass_rate": 0.95,
+      "preferred_majors": ["engineering", "medicine", "business"],
+      "scholarship_dependence": 0.4,
+      "growth_trend": 1.05,
+      "channel_preference": { "agent": 1.3, "university_partner": 1.1, "online": 0.9, "education_fair": 0.8, "csc": 0.7, "referral": 0.6 }
+    },
+    "south_asia": {
+      "name": "南亚",
+      "base_pool_per_sem": 1000,
+      "tuition_sensitivity": 0.9,
+      "visa_pass_rate": 0.70,
+      "preferred_majors": ["it", "engineering"],
+      "scholarship_dependence": 0.6,
+      "growth_trend": 1.08,
+      "channel_preference": { "online": 1.4, "agent": 1.2, "education_fair": 0.9, "university_partner": 0.7, "csc": 0.8, "referral": 0.5 }
+    },
+    "central_asia": {
+      "name": "中亚/独联体",
+      "base_pool_per_sem": 600,
+      "tuition_sensitivity": 0.5,
+      "visa_pass_rate": 0.90,
+      "preferred_majors": ["language", "economics", "medicine"],
+      "scholarship_dependence": 0.5,
+      "growth_trend": 1.07,
+      "channel_preference": { "university_partner": 1.5, "csc": 1.4, "agent": 0.8, "education_fair": 0.9, "online": 0.6, "referral": 0.5 }
+    },
+    "africa": {
+      "name": "非洲",
+      "base_pool_per_sem": 700,
+      "tuition_sensitivity": 0.8,
+      "visa_pass_rate": 0.75,
+      "preferred_majors": ["engineering", "medicine", "agriculture"],
+      "scholarship_dependence": 0.8,
+      "growth_trend": 1.10,
+      "channel_preference": { "csc": 1.6, "education_fair": 1.3, "university_partner": 1.1, "agent": 0.7, "online": 0.5, "referral": 0.4 }
+    },
+    "japan_korea": {
+      "name": "日��",
+      "base_pool_per_sem": 400,
+      "tuition_sensitivity": 0.2,
+      "visa_pass_rate": 0.95,
+      "preferred_majors": ["humanities", "arts", "culture"],
+      "scholarship_dependence": 0.2,
+      "growth_trend": 1.02,
+      "channel_preference": { "university_partner": 1.4, "referral": 1.3, "online": 1.0, "agent": 0.9, "education_fair": 0.8, "csc": 0.5 }
+    },
+    "europe_americas": {
+      "name": "欧美",
+      "base_pool_per_sem": 500,
+      "tuition_sensitivity": 0.2,
+      "visa_pass_rate": 0.60,
+      "preferred_majors": ["language", "culture", "business"],
+      "scholarship_dependence": 0.3,
+      "growth_trend": 1.03,
+      "channel_preference": { "online": 1.5, "education_fair": 1.2, "agent": 1.0, "university_partner": 0.9, "referral": 0.8, "csc": 0.5 }
+    }
+  },
+
+  "acquisition_channels": {
+    "agent": {
+      "name": "海外代理",
+      "setup_cost": 400000,
+      "operating_cost_per_sem": 25000,
+      "commission_rate": 0.20,
+      "base_conversion": 0.12,
+      "quality_variance": 0.15,
+      "quality_mean": 0.55
+    },
+    "online": {
+      "name": "线上数字营销",
+      "setup_cost": 300000,
+      "operating_cost_per_sem": 20000,
+      "commission_rate": 0,
+      "base_conversion": 0.04,
+      "quality_variance": 0.05,
+      "quality_mean": 0.60
+    },
+    "education_fair": {
+      "name": "海外教育展",
+      "setup_cost": 0,
+      "per_event_cost": 150000,
+      "commission_rate": 0,
+      "base_conversion": 0.08,
+      "quality_variance": 0.08,
+      "quality_mean": 0.58
+    },
+    "university_partner": {
+      "name": "校际对接",
+      "setup_cost": 500000,
+      "operating_cost_per_sem": 30000,
+      "commission_rate": 0,
+      "base_conversion": 0.15,
+      "quality_variance": 0.05,
+      "quality_mean": 0.65
+    },
+    "csc": {
+      "name": "政府奖学金CSC通道",
+      "setup_cost": 0,
+      "operating_cost_per_sem": 10000,
+      "commission_rate": 0,
+      "base_conversion": 0.20,
+      "quality_variance": 0.03,
+      "quality_mean": 0.80,
+      "quota_limit": 30
+    },
+    "referral": {
+      "name": "校友推荐",
+      "setup_cost": 0,
+      "operating_cost_per_sem": 5000,
+      "commission_rate": 0,
+      "base_conversion": 0.25,
+      "quality_variance": 0.03,
+      "quality_mean": 0.85,
+      "requires_alumni_base": 200
+    }
+  },
+
+  "university_tiers": {
+    "tier1": {
+      "name": "985/双一流",
+      "reputation_boost": 30,
+      "base_capacity": 300,
+      "base_willingness": 30,
+      "base_commission": 3500,
+      "negotiation_difficulty": 65,
+      "student_quality_threshold": 75,
+      "preferred_regions": ["japan_korea", "europe_americas"]
+    },
+    "tier2": {
+      "name": "211/省重点",
+      "reputation_boost": 15,
+      "base_capacity": 200,
+      "base_willingness": 60,
+      "base_commission": 5000,
+      "negotiation_difficulty": 45,
+      "student_quality_threshold": 55,
+      "preferred_regions": ["southeast_asia", "south_asia", "central_asia"]
+    },
+    "tier3": {
+      "name": "普通本科",
+      "reputation_boost": 5,
+      "base_capacity": 100,
+      "base_willingness": 85,
+      "base_commission": 7000,
+      "negotiation_difficulty": 25,
+      "student_quality_threshold": 35,
+      "preferred_regions": ["africa", "south_asia", "central_asia"]
+    }
+  },
+
+  "partnership_stages": {
+    "none": { "stage": 0, "commission_multiplier": 0, "quota_multiplier": 0 },
+    "initial_contact": { "stage": 1, "commission_multiplier": 0.5, "quota_multiplier": 0.3 },
+    "trial": { "stage": 2, "commission_multiplier": 0.7, "quota_multiplier": 0.5 },
+    "formal": { "stage": 3, "commission_multiplier": 1.0, "quota_multiplier": 1.0 },
+    "deep": { "stage": 4, "commission_multiplier": 1.2, "quota_multiplier": 1.5 },
+    "strategic": { "stage": 5, "commission_multiplier": 1.4, "quota_multiplier": 2.0 },
+    "exclusive": { "stage": 6, "commission_multiplier": 1.6, "quota_multiplier": 2.5 }
+  },
+
+  "consultant_levels": {
+    "junior": { "name": "初级顾问", "salary_per_year": 100000, "capacity_per_sem": 15, "quality_effect": 0.85, "region_expertise": 0.0 },
+    "senior": { "name": "资深顾问", "salary_per_year": 200000, "capacity_per_sem": 25, "quality_effect": 1.0, "region_expertise": 0.10 },
+    "regional_expert": { "name": "区域专家", "salary_per_year": 280000, "capacity_per_sem": 22, "quality_effect": 1.1, "region_expertise": 0.15 },
+    "elite": { "name": "王牌顾问", "salary_per_year": 400000, "capacity_per_sem": 30, "quality_effect": 1.25, "region_expertise": 0.05 }
+  },
+
+  "support_staff": {
+    "visa_specialist": { "name": "签证专员", "salary_per_year": 120000, "capacity_per_sem": 40, "visa_reduction": 0.50 },
+    "service_specialist": { "name": "售后专员", "salary_per_year": 80000, "capacity_per_sem": 50, "satisfaction_bonus": 0.05 }
+  },
+
+  "service_packages": {
+    "basic": { "name": "基础版·申校通", "price": 2000, "advisor_effort": 0.5, "offer_rate_bonus": 0 },
+    "standard": { "name": "标准版·护航全流程", "price": 8000, "advisor_effort": 1.0, "offer_rate_bonus": 0.08 },
+    "premium": { "name": "尊享版·VIP全托", "price": 15000, "advisor_effort": 1.5, "offer_rate_bonus": 0.15 },
+    "nonprofit": { "name": "公益通道", "price": 500, "advisor_effort": 0.6, "offer_rate_bonus": 0, "reputation_bonus": 0.05, "max_ratio": 0.3 }
+  },
+
+  "tech_platforms": {
+    "crm": { "name": "CRM系统", "setup_cost": 300000, "maintenance_per_year": 50000, "capacity_bonus": 0.10 },
+    "ai_matching": { "name": "AI选校匹配引擎", "setup_cost": 800000, "maintenance_per_year": 150000, "offer_rate_bonus": 0.08 },
+    "student_portal": { "name": "线上学员门户", "setup_cost": 600000, "maintenance_per_year": 100000, "acquisition_bonus": 0.10 },
+    "digital_marketing": { "name": "数字营销中台", "setup_cost": 500000, "maintenance_per_year": 120000, "online_cost_reduction": 0.20 },
+    "partner_crm": { "name": "合作伙伴管理系统", "setup_cost": 400000, "maintenance_per_year": 80000, "uni_satisfaction_decay_reduction": 0.30 }
+  },
+
+  "external_events": {
+    "diplomatic_tension": {
+      "name": "国际关系紧张",
+      "probability": 0.15,
+      "duration_sem": { "min": 2, "max": 4 },
+      "application_drop": { "min": 0.30, "max": 0.50 }
+    },
+    "visa_tighten": {
+      "name": "签证政策收紧",
+      "probability": 0.12,
+      "duration_sem": 3,
+      "visa_rate_drop": 0.20
+    },
+    "visa_loosen": {
+      "name": "签证政策放宽",
+      "probability": 0.08,
+      "duration_sem": 2,
+      "visa_rate_boost": 0.15
+    },
+    "exchange_rate": {
+      "name": "汇率波动",
+      "probability": 0.18,
+      "duration_sem": 2,
+      "sensitivity_boost": 0.15
+    },
+    "pandemic": {
+      "name": "全球公共卫生事件",
+      "probability": 0.00,
+      "scripted_sem": 9,
+      "duration_sem": 3,
+      "border_closure": true,
+      "online_only": true,
+      "satisfaction_drop": 0.15
+    },
+    "study_china_brand": {
+      "name": "留学中国品牌计划",
+      "probability": 0.00,
+      "scripted_sem": 13,
+      "duration_sem": 999,
+      "marketing_cofund": 0.3,
+      "csc_quota_boost": 15,
+      "reputation_boost": 5
+    },
+    "belt_road": {
+      "name": "一带一路峰会",
+      "probability": 0.00,
+      "scripted_sem": 7,
+      "duration_sem": 2,
+      "target_regions": ["central_asia", "africa"],
+      "application_boost": 0.25
+    },
+    "global_recession": {
+      "name": "全球经济衰退",
+      "probability": 0.10,
+      "duration_sem": 3,
+      "self_funded_drop": 0.20,
+      "scholarship_demand_boost": 0.15
+    },
+    "competitor_policy": {
+      "name": "竞争国留学放宽",
+      "probability": 0.12,
+      "duration_sem": 2,
+      "application_drop": 0.15,
+      "target_tiers": ["tier1", "tier2"]
+    },
+    "uni_strategy_shift": {
+      "name": "高校国际战略转向",
+      "probability": 0.08,
+      "duration_sem": 0,
+      "quota_reduction": 0.30
+    }
+  },
+
+  "financial": {
+    "starting_cash": 3000000,
+    "office_overhead_per_sem": 200000,
+    "admin_cost_per_student_per_sem": 1500,
+    "service_cost_per_app_per_sem": 800,
+    "refund_rate_base": 0.03,
+    "refund_rate_per_quality_below_50": 0.005,
+    "negotiation_travel_cost": 20000,
+    "max_negotiation_slots_per_sem": 5,
+    "reputation": {
+      "base_quality_threshold_high": 70,
+      "base_quality_threshold_mid": 60,
+      "base_quality_threshold_low": 50,
+      "delta_per_quality_high": 2,
+      "delta_per_quality_mid": 1.2,
+      "delta_per_quality_low": 0.5,
+      "delta_per_quality_bad": -1.5,
+      "alumni_momentum_per_100": 0.3,
+      "tier1_partner_prestige": 0.8,
+      "student_portal_bonus": 0.3,
+      "alumni_network_threshold": 500,
+      "alumni_network_bonus": 0.8,
+      "reputation_ceiling_soft_cap": 75,
+      "ceiling_penalty_factor": 0.3,
+      "random_jitter": 0.5
+    },
+    "loans": {
+      "policy": { "amount": 2000000, "rate_per_year": 0.05, "term_months": 24 },
+      "commercial": { "amount": 5000000, "rate_per_year": 0.10, "term_months": 12 },
+      "bridge": { "amount": 10000000, "rate_per_year": 0.15, "term_months": 6 }
+    },
+    "funding_rounds": {
+      "seed": { "available_sem": [1, 4], "cash": 4000000, "equity_sold": 0.20 }
+    }
+  },
+
+  "win_conditions": {
+    "standard": {
+      "partner_universities_min": 30,
+      "tier1_universities_min": 2,
+      "annual_placements_min": 500,
+      "reputation_min": 80,
+      "cumulative_profit_positive": true
+    },
+    "nonprofit": {
+      "annual_placements_min": 800,
+      "reputation_min": 90,
+      "avg_uni_satisfaction_min": 85,
+      "cash_positive_last_8": true
+    }
+  },
+
+  "lose_conditions": {
+    "bankruptcy": { "cash_negative_semesters": 3 },
+    "core_partner_loss": { "tier2_plus_loss_ratio": 0.60 },
+    "complaint_spiral": { "complaint_rate_above_30_semesters": 4 }
+  },
+
+  "difficulty_modifiers": {
+    "beginner": {
+      "label": "新手·创业者",
+      "starting_cash": 5000000,
+      "starting_universities_t2": 1,
+      "starting_universities_t3": 2,
+      "starting_consultants_junior": 2,
+      "starting_consultants_senior": 1,
+      "event_probability_multiplier": 0.5,
+      "application_boost": 1.15,
+      "forced_good_events": true
+    },
+    "standard": {
+      "label": "标准·企业家",
+      "starting_cash": 3000000,
+      "starting_universities_t2": 0,
+      "starting_universities_t3": 2,
+      "starting_consultants_junior": 1,
+      "starting_consultants_senior": 1,
+      "event_probability_multiplier": 1.0,
+      "application_boost": 1.0,
+      "forced_good_events": false
+    },
+    "hard": {
+      "label": "困难·逆势者",
+      "starting_cash": 1500000,
+      "starting_universities_t2": 0,
+      "starting_universities_t3": 1,
+      "starting_consultants_junior": 1,
+      "starting_consultants_senior": 0,
+      "event_probability_multiplier": 1.4,
+      "application_boost": 0.90,
+      "forced_good_events": false
+    },
+    "nightmare": {
+      "label": "噩梦·乱世",
+      "starting_cash": 800000,
+      "starting_universities_t2": 0,
+      "starting_universities_t3": 1,
+      "starting_consultants_junior": 1,
+      "starting_consultants_senior": 0,
+      "event_probability_multiplier": 1.8,
+      "application_boost": 0.80,
+      "forced_good_events": false,
+      "competitor_aggression": 1.5,
+      "overhead_multiplier": 1.15,
+      "loan_rate_multiplier": 1.2,
+      "no_funding_rounds": false,
+      "funding_reduction": 0.5,
+      "reputation_decay": 0.5
+    }
+  },
+
+  "player_ai_strategy": {
+    "method": "balanced",
+    "budget_allocation": {
+      "marketing": 0.35,
+      "university_development": 0.25,
+      "staff": 0.25,
+      "tech": 0.10,
+      "reserve": 0.05
+    },
+    "region_priority": ["southeast_asia", "south_asia", "central_asia", "africa", "japan_korea", "europe_americas"],
+    "negotiation_target": "best_available",
+    "staff_hiring_policy": "capacity_based",
+    "service_mix": { "basic": 0.35, "standard": 0.45, "premium": 0.15, "nonprofit": 0.05 }
+  }
+}
